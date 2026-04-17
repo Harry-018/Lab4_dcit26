@@ -26,23 +26,19 @@ function calculate(){
 document.addEventListener("keydown", function (e) {
     const key = e.key;
 
-    // Numbers and operators
     if (!isNaN(key) || ["+", "-", "*", "/", "."].includes(key)) {
         appendToDisplay(key);
     }
 
-    // Enter = calculate
     else if (key === "Enter") {
-        e.preventDefault(); // prevents form submit if inside form
+        e.preventDefault();
         calculate();
     }
 
-    // Backspace = delete last character
     else if (key === "Backspace") {
         display.value = display.value.slice(0, -1);
     }
 
-    // Escape = clear
     else if (key === "Escape") {
         clearDisplay();
     }
